@@ -377,6 +377,7 @@ section { overflow-x: clip; }
 /* Rythme : une section en bande de contraste, et une phrase d'accroche en grand */
 .band { background: var(--surface); }
 .void .grp .statement { font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; letter-spacing: -0.015em; color: var(--cream); font-weight: 400; max-width: 16ch; }
+.final.band .display { font-size: clamp(44px, 7vw, 120px); line-height: 0.92; }
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
   .split { min-height: 175vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
