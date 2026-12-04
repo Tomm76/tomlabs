@@ -356,3 +356,14 @@ main, .site-foot { position: relative; z-index: 1; }
 .rows .row.rv:nth-child(5) { transition-delay: 240ms; }
 .work-card.rv:nth-child(2) { transition-delay: 120ms; }
 @media (prefers-reduced-motion: reduce) { .steps .step { opacity: 1 !important; transform: none !important; } }
+
+/* ---------- Alternance gauche / droite des blocs, apparition au défilement ---------- */
+.void.flip .left { grid-column: 9 / -1; grid-row: 1; }
+.void.flip .right { grid-column: 1 / span 4; grid-row: 1; }
+.void.flip .slot { grid-column: 5 / span 4; }
+.block-head.flip .h2 { grid-column: 7 / -1; grid-row: 2; }
+.block-head.flip .side { grid-column: 1 / span 4; grid-row: 2; }
+@media (max-width: 960px) { .block-head.flip .h2, .block-head.flip .side, .void.flip .left, .void.flip .right { grid-column: 1 / -1; grid-row: auto; } }
+.block-head .h2.rv { transition-delay: 80ms; }
+.block-head .side.rv { transition-delay: 200ms; }
+.void .left.rv, .void .right.rv { transition-delay: 120ms; }
