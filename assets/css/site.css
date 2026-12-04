@@ -190,7 +190,7 @@ main, .site-foot { position: relative; z-index: 1; }
 
 .rows { border-top: 1px dashed var(--line-2); }
 .row {
-  position: relative; display: grid; grid-template-columns: 80px 1.1fr 1.4fr 48px; gap: 18px; align-items: center;
+  position: relative; display: grid; grid-template-columns: 80px minmax(0, 1.1fr) minmax(0, 1.4fr) 48px; gap: 18px; align-items: center;
   padding: 28px 0; border-bottom: 1px dashed var(--line-2); text-decoration: none; isolation: isolate;
 }
 .row::before { content: ""; position: absolute; inset: 0 calc(var(--edge) * -1); z-index: -1; background: var(--surface); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 500ms var(--ease); }
@@ -387,6 +387,12 @@ section { overflow-x: clip; }
   .detail.split-r > .db { grid-column: 1 / span 7; position: sticky; top: 18vh; align-self: start; }
 }
 @media (max-width: 960px) { .slide-l, .slide-r { transform: none !important; } }
+/* Listes à côté du bloc épinglé : le survol reste dans la colonne, avec un vrai écart */
+@media (min-width: 961px) {
+  .split-r > :not(.block-head) { grid-column: 1 / span 6; }
+  .split .rows, .split .work { overflow-x: clip; }
+  .split .row:hover .h3 { transform: translateX(8px); }
+}
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
   .split { min-height: 140vh; margin-bottom: 4vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
