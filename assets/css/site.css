@@ -371,7 +371,7 @@ section { overflow-x: clip; }
 
 /* Sections épinglées : le bloc reste lisible pendant qu'on défile (bureau uniquement) */
 @media (min-width: 961px) {
-  .void.pin { min-height: 175vh; align-items: start; }
+  .void.pin { min-height: 140vh; margin-bottom: 4vh; align-items: start; }
   .void.pin .grp { position: sticky; top: 18vh; align-self: start; }
 }
 /* Rythme : une section en bande de contraste, et une phrase d'accroche en grand */
@@ -380,7 +380,7 @@ section { overflow-x: clip; }
 .final.band .display { font-size: clamp(44px, 7vw, 120px); line-height: 0.92; }
 /* Prestations : chaque fiche épinglée côte à côte, comme l'accueil (bureau) */
 @media (min-width: 961px) {
-  .detail.split { min-height: 175vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
+  .detail.split { min-height: 140vh; margin-bottom: 4vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
   .detail.split > .dh { position: sticky; top: 18vh; grid-column: 1 / span 5; }
   .detail.split > .db { grid-column: 7 / -1; position: sticky; top: 18vh; align-self: start; }
   .detail.split-r > .dh { grid-column: 8 / -1; }
@@ -389,7 +389,7 @@ section { overflow-x: clip; }
 @media (max-width: 960px) { .slide-l, .slide-r { transform: none !important; } }
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
-  .split { min-height: 175vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
+  .split { min-height: 140vh; margin-bottom: 4vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
   .split > .block-head { position: sticky; top: 18vh; width: 100%; margin-bottom: 0; }
   .split > :not(.block-head) { min-width: 0; }
   .split-r > .block-head { grid-column: 8 / -1; margin-left: 0; }
