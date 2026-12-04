@@ -389,9 +389,6 @@ section { overflow-x: clip; }
 @media (max-width: 960px) { .slide-l, .slide-r { transform: none !important; } }
 /* Listes à côté du bloc épinglé : le survol reste dans la colonne, avec un vrai écart */
 @media (min-width: 961px) {
-  .split-r > :not(.block-head) { grid-column: 1 / span 6; }
-  .split-r > .block-head { grid-column: 9 / -1; }
-  .split-l > .block-head { grid-column: 1 / span 4; }
   .split .rows, .split .work { overflow-x: clip; }
   .split .row { grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 1.2fr) 48px; gap: 14px; }
   .split .row .h3 { font-size: clamp(18px, 1.7vw, 26px); overflow-wrap: break-word; }
@@ -399,14 +396,12 @@ section { overflow-x: clip; }
 }
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
-  .split { min-height: 0; padding-bottom: 0; margin-bottom: 8vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
-  .split > .block-head { position: sticky; top: 18vh; width: 100%; margin-bottom: 0; }
-  .split > :not(.block-head) { min-width: 0; }
-  .split-r > .block-head { grid-column: 9 / -1; margin-left: 0; }
-  .split-r > :not(.block-head) { grid-column: 1 / span 7; }
-  .split-l > .block-head { grid-column: 1 / span 4; }
-  .split-l > :not(.block-head) { grid-column: 7 / -1; }
-  .split .steps { grid-template-columns: 1fr 1fr; }
+  /* Scène 1 : le titre et le texte, seuls, épinglés dans leur zone de 140vh ; la liste suit dans le flux normal */
+  .split { min-height: 0; padding-bottom: 0; margin-bottom: 8vh; }
+  .split > .scene { position: relative; height: 140vh; }
+  .split > .scene > .block-head { position: sticky; top: 18vh; width: 42%; margin-bottom: 0; }
+  .split-r > .scene > .block-head { margin-left: 58%; }
+  .split-l > .scene > .block-head { margin-left: 0; }
 }
 /* Apparitions latérales liées au défilement (--p, posé par main.js) */
 .slide-l, .slide-r { --p: 1; opacity: var(--p); transition: none; }
