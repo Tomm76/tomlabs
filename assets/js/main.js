@@ -50,8 +50,10 @@
     var tick = function () {
       var vh = window.innerHeight || 1;
       linked.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        var p = (vh * 0.92 - r.top) / (vh * 0.55);
+        // progression = position de la section : le bloc se révèle lentement puis reste affiché
+        var sec = el.closest('section') || el;
+        var r = sec.getBoundingClientRect();
+        var p = (vh * 0.9 - r.top) / (vh * 0.72);
         el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
       });
     };

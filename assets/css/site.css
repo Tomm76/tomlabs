@@ -369,6 +369,11 @@ main, .site-foot { position: relative; z-index: 1; }
 /* Les blocs glissent depuis les bords : on coupe le débordement horizontal de la section */
 section { overflow-x: clip; }
 
+/* Sections épinglées : le bloc reste lisible pendant qu'on défile (bureau uniquement) */
+@media (min-width: 961px) {
+  .void.pin { min-height: 175vh; align-items: start; }
+  .void.pin .grp { position: sticky; top: 18vh; align-self: start; }
+}
 /* Apparitions latérales liées au défilement (--p, posé par main.js) */
 .slide-l, .slide-r { --p: 0; opacity: var(--p); transition: none; }
 .slide-l { transform: translateX(calc((1 - var(--p)) * -96px)); }
