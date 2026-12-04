@@ -140,7 +140,7 @@ function init() {
     pSm.x += (pointer.x - pSm.x) * 0.05; pSm.y += (pointer.y - pSm.y) * 0.05;
 
     obj.position.set((state.x - vw / 2) * unit, -(state.y - vh / 2) * unit, 0);
-    obj.scale.setScalar((state.s * 0.78 * unit) / objW);
+    obj.scale.setScalar((state.s * 0.6 * unit) / objW);
     obj.rotation.set(state.rx + pSm.y * 0.12, state.ry + pSm.x * 0.2, state.rz + Math.sin(tt * 0.4) * 0.02);
 
     // Entrée : les blocs arrivent l'un après l'autre et s'écartent légèrement entre deux sections

@@ -164,7 +164,7 @@ main, .site-foot { position: relative; z-index: 1; }
 }
 
 /* ---------- Sections objet (fond vide, 3 colonnes) ---------- */
-.void { position: relative; min-height: 100svh; padding: 120px var(--edge); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: center; }
+.void { position: relative; min-height: 0; padding: 96px var(--edge); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: center; }
 .void .left { grid-column: 1 / span 4; display: grid; gap: 24px; align-content: center; }
 .void .slot { grid-column: 5 / span 4; height: min(60vh, 560px); }
 .void .right { grid-column: 9 / -1; display: grid; gap: 24px; align-content: center; }
