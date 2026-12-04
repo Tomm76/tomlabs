@@ -34,7 +34,7 @@
   }
 
   // Apparitions
-  var items = document.querySelectorAll('.rv, .steps');
+  var items = document.querySelectorAll('.rv, .steps, .sl, .sr');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });
   } else {
@@ -42,6 +42,24 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
     items.forEach(function (el) { io.observe(el); });
+  }
+
+  // Apparition liée au défilement : --p passe de 0 à 1 pendant que le bloc entre dans l'écran
+  var linked = document.querySelectorAll('.sl, .sr');
+  if (!reduce && linked.length) {
+    var tick = function () {
+      var vh = window.innerHeight || 1;
+      linked.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        var p = (vh * 0.92 - r.top) / (vh * 0.55);
+        el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+      });
+    };
+    tick();
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+  } else {
+    linked.forEach(function (el) { el.style.setProperty('--p', '1'); });
   }
 
   // 3D : seulement s'il y a un emplacement, si le visiteur accepte les animations et si WebGL est disponible
