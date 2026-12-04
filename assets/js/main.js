@@ -44,22 +44,35 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
-  // Apparition liée au défilement : --p passe de 0 à 1 pendant que le bloc entre dans l'écran
+  // Apparition liée au défilement : --p suit la position de la section, lissée image par image
   var linked = document.querySelectorAll('.slide-l, .slide-r');
   if (!reduce && linked.length) {
-    var tick = function () {
+    var items = Array.prototype.map.call(linked, function (el) { return { el: el, c: 0, t: 0 }; });
+    var running = false;
+    var measure = function () {
       var vh = window.innerHeight || 1;
-      linked.forEach(function (el) {
-        // progression = position de la section : le bloc se révèle lentement puis reste affiché
-        var sec = el.closest('section') || el;
+      items.forEach(function (it) {
+        var sec = it.el.closest('section') || it.el;
         var r = sec.getBoundingClientRect();
+        // le bloc se révèle entre 90 % et 18 % de la hauteur de l'écran, puis reste affiché
         var p = (vh * 0.9 - r.top) / (vh * 0.72);
-        el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+        it.t = Math.max(0, Math.min(1, p));
       });
     };
-    tick();
-    window.addEventListener('scroll', tick, { passive: true });
-    window.addEventListener('resize', tick);
+    var frame = function () {
+      var moving = false;
+      items.forEach(function (it) {
+        it.c += (it.t - it.c) * 0.09;
+        if (Math.abs(it.t - it.c) > 0.002) moving = true; else it.c = it.t;
+        it.el.style.setProperty('--p', it.c.toFixed(3));
+      });
+      if (moving) { requestAnimationFrame(frame); } else { running = false; }
+    };
+    var kick = function () { measure(); if (!running) { running = true; requestAnimationFrame(frame); } };
+    measure();
+    items.forEach(function (it) { it.c = it.t; it.el.style.setProperty('--p', it.t.toFixed(3)); });
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
   } else {
     linked.forEach(function (el) { el.style.setProperty('--p', '1'); });
   }
