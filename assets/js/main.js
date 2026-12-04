@@ -34,7 +34,7 @@
   }
 
   // Apparitions
-  var items = document.querySelectorAll('.rv, .steps, .sl, .sr');
+  var items = document.querySelectorAll('.rv, .steps, .slide-l, .slide-r');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('is-in'); });
   } else {
@@ -45,7 +45,7 @@
   }
 
   // Apparition liée au défilement : --p passe de 0 à 1 pendant que le bloc entre dans l'écran
-  var linked = document.querySelectorAll('.sl, .sr');
+  var linked = document.querySelectorAll('.slide-l, .slide-r');
   if (!reduce && linked.length) {
     var tick = function () {
       var vh = window.innerHeight || 1;
