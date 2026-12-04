@@ -378,6 +378,15 @@ section { overflow-x: clip; }
 .band { background: var(--surface); }
 .void .grp .statement { font-size: clamp(30px, 3.6vw, 56px); line-height: 1.06; letter-spacing: -0.015em; color: var(--cream); font-weight: 400; max-width: 16ch; }
 .final.band .display { font-size: clamp(44px, 7vw, 120px); line-height: 0.92; }
+/* Prestations : chaque fiche épinglée côte à côte, comme l'accueil (bureau) */
+@media (min-width: 961px) {
+  .detail.split { min-height: 175vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
+  .detail.split > .dh { position: sticky; top: 18vh; grid-column: 1 / span 5; }
+  .detail.split > .db { grid-column: 7 / -1; position: sticky; top: 18vh; align-self: start; }
+  .detail.split-r > .dh { grid-column: 8 / -1; }
+  .detail.split-r > .db { grid-column: 1 / span 7; position: sticky; top: 18vh; align-self: start; }
+}
+@media (max-width: 960px) { .slide-l, .slide-r { transform: none !important; } }
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
   .split { min-height: 175vh; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 18px; align-items: start; }
