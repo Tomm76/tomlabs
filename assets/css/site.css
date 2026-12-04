@@ -375,7 +375,7 @@ section { overflow-x: clip; }
   .void.pin .grp { position: sticky; top: 18vh; align-self: start; }
 }
 /* Apparitions latérales liées au défilement (--p, posé par main.js) */
-.slide-l, .slide-r { --p: 0; opacity: var(--p); transition: none; }
+.slide-l, .slide-r { --p: 1; opacity: var(--p); transition: none; }
 .slide-l { transform: translateX(calc((1 - var(--p)) * -96px)); }
 .slide-r { transform: translateX(calc((1 - var(--p)) * 96px)); }
 .slide-l > *, .slide-r > * { --q: clamp(0, (var(--p) - var(--i, 0) * 0.14) * 2.2, 1); opacity: var(--q); transform: translateY(calc((1 - var(--q)) * 22px)); }
