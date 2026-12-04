@@ -371,8 +371,8 @@ section { overflow-x: clip; }
 
 /* Sections épinglées : le bloc reste lisible pendant qu'on défile (bureau uniquement) */
 @media (min-width: 961px) {
-  .void.pin { min-height: 140vh; margin-bottom: 4vh; align-items: start; }
-  .void.pin .grp { position: sticky; top: 18vh; align-self: start; }
+  .void.pin { min-height: 120vh; margin-bottom: 0; align-items: start; }
+  .void.pin .grp { position: sticky; top: 26vh; align-self: start; }
 }
 /* Rythme : une section en bande de contraste, et une phrase d'accroche en grand */
 .band { background: var(--surface); }
@@ -397,9 +397,11 @@ section { overflow-x: clip; }
 /* Sections à deux colonnes épinglées (bureau) : titre et texte collés pendant la lecture, la liste défile */
 @media (min-width: 961px) {
   /* Scène 1 : le titre et le texte, seuls, épinglés dans leur zone de 140vh ; la liste suit dans le flux normal */
-  .split { min-height: 0; padding-bottom: 0; margin-bottom: 8vh; }
+  .split { min-height: 0; padding-top: 40px; padding-bottom: 0; margin-bottom: 8vh; }
   .split > .scene { position: relative; height: 140vh; }
-  .split > .scene > .block-head { position: sticky; top: 18vh; width: 42%; margin-bottom: 0; }
+  .split > .scene > .block-head { position: sticky; top: 26vh; width: 38%; margin-bottom: 0; padding: 0 clamp(12px, 3vw, 40px); }
+  .split > :not(.scene) { margin-top: 56px; }
+  .split .row .h3, .split .row p, .split .row .go { position: relative; z-index: 1; }
   .split-r > .scene > .block-head { margin-left: 58%; }
   .split-l > .scene > .block-head { margin-left: 0; }
 }
