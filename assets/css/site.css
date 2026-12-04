@@ -343,3 +343,16 @@ main, .site-foot { position: relative; z-index: 1; }
 .hero-card .hero-lead { color: var(--cream); font-size: clamp(20px, 1.55vw, 25px); line-height: 1.28; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; }
 @media (max-width: 960px) { .logo-img { height: 30px; } }
 @media (max-width: 480px) { .page-head .display { font-size: clamp(36px, 11vw, 64px); overflow-wrap: anywhere; hyphens: auto; } }
+
+/* ---------- Apparitions au défilement : seulement là où elles aident à lire ---------- */
+.steps .step { opacity: 0; transform: translateY(24px); transition: opacity 700ms var(--ease), transform 900ms var(--ease); }
+.steps.is-in .step { opacity: 1; transform: none; }
+.steps.is-in .step:nth-child(2) { transition-delay: 90ms; }
+.steps.is-in .step:nth-child(3) { transition-delay: 180ms; }
+.steps.is-in .step:nth-child(4) { transition-delay: 270ms; }
+.rows .row.rv:nth-child(2) { transition-delay: 60ms; }
+.rows .row.rv:nth-child(3) { transition-delay: 120ms; }
+.rows .row.rv:nth-child(4) { transition-delay: 180ms; }
+.rows .row.rv:nth-child(5) { transition-delay: 240ms; }
+.work-card.rv:nth-child(2) { transition-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) { .steps .step { opacity: 1 !important; transform: none !important; } }
