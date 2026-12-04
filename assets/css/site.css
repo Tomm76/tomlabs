@@ -226,11 +226,11 @@ main, .site-foot { position: relative; z-index: 1; }
 
 /* ---------- Réalisations ---------- */
 .work { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
-.work-card { grid-column: span 6; border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 16px; align-content: space-between; min-height: 260px; text-decoration: none; background: var(--surface); transition: border-color 400ms var(--ease), background-color 400ms var(--ease); }
+.work-card { grid-column: span 6; border: 1px solid var(--line); border-radius: 12px; padding: 28px; display: grid; gap: 16px; align-content: start; min-height: 260px; text-decoration: none; background: var(--surface); transition: border-color 400ms var(--ease), background-color 400ms var(--ease); }
 .work-card:hover { border-color: var(--cream); background: var(--surface-2); }
 .work-card .h3 { font-size: clamp(22px, 2.2vw, 32px); }
 .work-card p { color: var(--muted); max-width: 30em; }
-.work-card .foot { display: flex; justify-content: space-between; align-items: center; }
+.work-card .foot { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
 @media (max-width: 760px) { .work-card { grid-column: 1 / -1; min-height: 200px; } }
 
 /* ---------- Appel final ---------- */
@@ -423,7 +423,6 @@ section { overflow-x: clip; }
 /* ---------- Relief : grain léger, plans de couleur, cartes et boutons en profondeur ---------- */
 .band { background: var(--surface); }
 .step, .work-card, .box { background: var(--surface); box-shadow: none; }
-@media (prefers-reduced-motion: reduce) { 
 /* Réassurance : quatre engagements concrets, sans chiffre inventé */
 .trust { padding: 56px var(--edge); }
 .trust ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px dashed var(--line-2); }
@@ -432,4 +431,16 @@ section { overflow-x: clip; }
 .trust .k { display: block; color: var(--cream); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
 @media (max-width: 960px) { .trust ul { grid-template-columns: 1fr 1fr; } .trust li:nth-child(3) { padding-left: 0; border-left: 0; } .trust li:nth-child(n+3) { border-top: 1px dashed var(--line-2); margin-top: 24px; } }
 @media (max-width: 620px) { .trust ul { grid-template-columns: 1fr; } .trust li + li { padding-left: 0; border-left: 0; border-top: 1px dashed var(--line-2); margin-top: 24px; } }
+
+/* Cadres de réalisations : formes de l'identité (sans fausses images), en attendant les vrais visuels */
+.work-card.lead { grid-column: span 8; }
+.work-card:not(.lead) { grid-column: span 4; }
+.frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--canvas); overflow: hidden; }
+.frame i { position: absolute; display: block; border-radius: 2px; }
+.frame .a { left: 14%; top: 22%; width: 46%; height: 52%; background: var(--accent); }
+.frame .b { left: 42%; top: 14%; width: 30%; height: 22%; background: var(--cream); }
+.frame.alt { border-radius: 12px; }
+.frame.alt .c { left: 18%; top: 18%; width: 40%; height: 64%; background: var(--surface-2); }
+.frame.alt .d { left: 44%; top: 40%; width: 36%; height: 36%; border-radius: 999px; background: var(--cream); }
+@media (max-width: 960px) { .work-card.lead, .work-card:not(.lead) { grid-column: 1 / -1; } }
 
