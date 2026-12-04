@@ -56,13 +56,14 @@
         var r = sec.getBoundingClientRect();
         // le bloc se révèle entre 90 % et 18 % de la hauteur de l'écran, puis reste affiché
         var p = (vh * 0.9 - r.top) / (vh * 0.72);
-        it.t = Math.max(0, Math.min(1, p));
+        var x = Math.max(0, Math.min(1, p));
+        it.t = x * x * (3 - 2 * x); // courbe douce : départ et arrivée en douceur
       });
     };
     var frame = function () {
       var moving = false;
       items.forEach(function (it) {
-        it.c += (it.t - it.c) * 0.09;
+        it.c += (it.t - it.c) * 0.06; // interpolation plus lente, sans à-coups
         if (Math.abs(it.t - it.c) > 0.002) moving = true; else it.c = it.t;
         it.el.style.setProperty('--p', it.c.toFixed(3));
       });

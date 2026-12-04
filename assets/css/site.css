@@ -389,7 +389,7 @@ section { overflow-x: clip; }
 .slide-l, .slide-r { --p: 1; opacity: var(--p); transition: none; }
 .slide-l { transform: translateX(calc((1 - var(--p)) * -96px)); }
 .slide-r { transform: translateX(calc((1 - var(--p)) * 96px)); }
-.slide-l > *, .slide-r > * { --q: clamp(0, (var(--p) - var(--i, 0) * 0.14) * 2.2, 1); opacity: var(--q); transform: translateY(calc((1 - var(--q)) * 22px)); }
+.slide-l > *, .slide-r > * { --q: clamp(0, (var(--p) - var(--i, 0) * 0.14) * 2.2, 1); opacity: var(--q); transform: translateY(calc((1 - var(--q)) * 26px)); }
 .slide-l > :nth-child(1), .slide-r > :nth-child(1) { --i: 0; }
 .slide-l > :nth-child(2), .slide-r > :nth-child(2) { --i: 1; }
 .slide-l > :nth-child(3), .slide-r > :nth-child(3) { --i: 2; }
